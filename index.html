@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -211,11 +210,9 @@ h1 {
   height: 100dvh;
   min-height: 0;
   padding: 0;
-
   flex-direction: row;
   align-items: stretch;
   justify-content: stretch;
-
   overflow: hidden;
   text-align: center;
 }
@@ -227,12 +224,10 @@ h1 {
   min-width: 155px;
   height: 100%;
   background-color: white;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-
   gap: 20px;
   padding: 20px 10px;
   overflow: hidden;
@@ -267,7 +262,6 @@ h1 {
   min-width: 0;
   height: 100%;
   overflow: hidden;
-
   background-image: url("map/2026 과학수행 지도.png");
   background-size: contain;
   background-position: center;
@@ -276,6 +270,7 @@ h1 {
 }
 
 /* 식물 발견 위치 표시 */
+
 #plant-markers {
   position: absolute;
   inset: 0;
@@ -299,7 +294,7 @@ h1 {
   pointer-events: auto;
   z-index: 1;
 }
-  
+
 .marker-label {
   display: none;
   position: absolute;
@@ -344,15 +339,12 @@ h1 {
   display: none;
   position: absolute;
   z-index: 10;
-
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-
   width: min(85%, 700px);
   max-height: 85%;
   overflow-y: auto;
-
   padding: 25px;
   background-color: white;
   border-radius: 18px;
@@ -377,6 +369,35 @@ h1 {
 .popup p {
   color: #333;
   line-height: 1.6;
+}
+
+/* 게임 완료 팝업 */
+
+#complete-popup {
+  text-align: center;
+  z-index: 30;
+}
+
+#complete-popup h2 {
+  font-family: "Hippie", sans-serif;
+  font-size: 32px;
+  color: #10564D;
+}
+
+#complete-popup p {
+  font-family: "IsYun", sans-serif;
+  font-size: 18px;
+}
+
+#complete-continue {
+  margin-top: 15px;
+  padding: 12px 30px;
+  border-radius: 10px;
+  background-color: #D5FAEA;
+  color: #10564D;
+  font-family: "IsYun", sans-serif;
+  font-size: 18px;
+  font-weight: bold;
 }
 
 /* 도감 */
@@ -430,22 +451,19 @@ h1 {
   font-weight: bold;
   color: #10564D;
 }
+
 /* 큰 식물 카드 */
 
 #large-card {
   display: none;
   position: absolute;
   z-index: 20;
-
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-
   width: min(80%, 450px);
-
   flex-direction: column;
   align-items: center;
-
   padding: 20px;
   background-color: white;
   border-radius: 18px;
@@ -477,6 +495,8 @@ h1 {
   font-weight: bold;
 }
 
+/* 확인 버튼 */
+
 .confirm-buttons {
   display: flex;
   justify-content: center;
@@ -489,9 +509,10 @@ h1 {
   padding: 10px 25px;
   border-radius: 8px;
 }
- /* 힌트 */
-  
-  #hint-map {
+
+/* 힌트 */
+
+#hint-map {
   display: block;
   width: 90%;
   max-width: 700px;
@@ -499,6 +520,7 @@ h1 {
   object-fit: contain;
   margin: 20px auto;
 }
+
 /* 작은 화면 */
 
 @media (max-width: 600px) {
@@ -659,16 +681,18 @@ h1 {
     </button>
 
     <button class="menu-button" id="hint-button">
-  <img src="ui/힌트.png" alt="힌트">
-</button>
+      <img src="ui/힌트.png" alt="힌트">
+    </button>
 
   </aside>
 
   <div id="map-area">
 
-    <!-- 식물 발견 위치 표시 -->
     <div id="plant-markers"></div>
-    <p id="map-instruction">🌱 식물을 발견한 위치를 지도에서 클릭하세요</p>
+
+    <p id="map-instruction">
+      🌱 식물을 발견한 위치를 지도에서 클릭하세요
+    </p>
 
     <!-- 도감 팝업 -->
 
@@ -697,7 +721,7 @@ h1 {
       <p>사전: 지금까지 수집한 식물 카드를 확인합니다.</p>
       <p>카메라: 식물 사진을 촬영하거나 업로드할 수 있습니다.</p>
       <p>종료: 시작 화면으로 돌아갑니다. 모든 기록은 초기화됩니다.</p>
-      <p>힌트: 지도에 식물이 있는 대략적인 위치를 표시합니다.<p>
+      <p>힌트: 지도에 식물이 있는 대략적인 위치를 표시합니다.</p>
       <p>식물이 인식되면 해당 식물 카드를 획득할 수 있습니다.</p>
       <p>중복된 사진은 개수로 인정되지 않습니다.</p>
       <p>해당 게임은 식물 분류에 AI를 사용하므로 결과가 틀릴 수 있습니다.</p>
@@ -729,7 +753,7 @@ h1 {
 
     </div>
 
-     <!-- 힌트 팝업 -->
+    <!-- 힌트 팝업 -->
 
     <div class="popup" id="hint-popup">
 
@@ -738,11 +762,13 @@ h1 {
       </button>
 
       <img
-    id="hint-map"
-    src="map/힌트 지도.png"
-    alt="식물 위치 힌트 지도"
-   >
+        id="hint-map"
+        src="map/힌트 지도.png"
+        alt="식물 위치 힌트 지도"
+      >
+
       <p>노란색 표시가 있는 장소에 가보세요!</p>
+
     </div>
 
     <!-- 종료 확인 팝업 -->
@@ -760,6 +786,24 @@ h1 {
       <div class="confirm-buttons">
         <button id="exit-yes">예</button>
         <button id="exit-no">아니요</button>
+      </div>
+
+    </div>
+
+    <!-- 게임 완료 팝업 -->
+
+    <div class="popup" id="complete-popup">
+
+      <h2>MISSION COMPLETE!</h2>
+
+      <p>
+        축하합니다!<br>
+        모든 식물을 모으고<br>
+        나만의 식물 지도를 완성했어요!
+      </p>
+
+      <div class="confirm-buttons">
+        <button id="complete-continue">계속하기</button>
       </div>
 
     </div>
@@ -1148,7 +1192,7 @@ const plants = [
   { id: "plant30", name: "철쭉", image: "card/철쭉.png" },
   { id: "plant31", name: "청화쑥부쟁이", image: "card/청화쑥부쟁이.png" },
   { id: "plant32", name: "큰꽃으아리", image: "card/큰꽃으아리.png" },
-  { id: "plant33", name: "해국", image: "card/해국.png" },
+  { id: "plant33", name: "해국", image: "card/해국.png" }
 ];
 
 /* ==============================
@@ -1232,13 +1276,9 @@ async function loadPlantModel() {
 ============================== */
 
 const collectedPlants = new Set();
-
-// 지도에 기록된 식물 위치
 const plantLocations = [];
 
-// 현재 지도에 위치를 기록할 식물
 let pendingPlant = null;
-
 let endingPending = false;
 let dictionaryPage = 0;
 
@@ -1265,7 +1305,11 @@ function openPopup(id) {
 
   closeAllPopups();
 
-  document.getElementById(id).style.display = "block";
+  const popup = document.getElementById(id);
+
+  if (popup) {
+    popup.style.display = "block";
+  }
 }
 
 /* ==============================
@@ -1341,17 +1385,18 @@ function renderDictionary() {
 
   pageControls.id = "dictionary-pagination";
 
- pageControls.innerHTML = `
-  <button id="previous-page" aria-label="이전 페이지">
-    <img src="ui/뒤로가기.png" alt="이전">
-  </button>
+  pageControls.innerHTML = `
+    <button id="previous-page" aria-label="이전 페이지">
+      <img src="ui/뒤로가기.png" alt="이전">
+    </button>
 
-  <span>${dictionaryPage + 1} / ${totalPages}</span>
+    <span>${dictionaryPage + 1} / ${totalPages}</span>
 
-  <button id="next-page" aria-label="다음 페이지">
-    <img src="ui/건너뛰기.png" alt="다음">
-  </button>
-`;
+    <button id="next-page" aria-label="다음 페이지">
+      <img src="ui/건너뛰기.png" alt="다음">
+    </button>
+  `;
+
   container.appendChild(pageControls);
 
   document.getElementById("previous-page").disabled =
@@ -1396,17 +1441,11 @@ document.getElementById("large-card")
     document.getElementById("large-card").style.display =
       "none";
 
-    if (endingPending) {
-      endingPending = false;
-      startOutro();
-      return;
-    }
-
     renderDictionary();
 
     document.getElementById("dictionary-popup").style.display =
       "block";
-});
+  });
 
 /* ==============================
    식물 획득
@@ -1424,11 +1463,9 @@ function collectPlant(plantId) {
 
   updateCollectionCount();
 
+  // 마지막 식물을 새롭게 수집한 경우 완료 대기 상태로 변경
   if (isNew && collectedPlants.size === plants.length) {
-
     endingPending = true;
-
-    alert("축하합니다! 모든 식물을 모으고 당신만의 식물지도를 만들었습니다!");
   }
 }
 
@@ -1462,7 +1499,7 @@ document.querySelectorAll(".popup-close")
       closeAllPopups();
     });
   });
-  
+
 /* ==============================
    식물 발견 위치 기록
 ============================== */
@@ -1471,22 +1508,23 @@ const mapArea = document.getElementById("map-area");
 const markerLayer = document.getElementById("plant-markers");
 const mapInstruction = document.getElementById("map-instruction");
 
-// 지도 배경 이미지의 원본 크기를 확인하기 위한 이미지 객체
 const mapBackgroundImage = new Image();
 mapBackgroundImage.src = "map/2026 과학수행 지도.png";
 
-// background-size: contain으로 표시되는 실제 지도 영역 계산
 function getMapImageBounds() {
 
   const rect = mapArea.getBoundingClientRect();
 
-  if (!mapBackgroundImage.naturalWidth ||
-      !mapBackgroundImage.naturalHeight) {
+  if (
+    !mapBackgroundImage.naturalWidth ||
+    !mapBackgroundImage.naturalHeight
+  ) {
     return null;
   }
 
   const imageRatio =
-    mapBackgroundImage.naturalWidth / mapBackgroundImage.naturalHeight;
+    mapBackgroundImage.naturalWidth /
+    mapBackgroundImage.naturalHeight;
 
   const areaRatio = rect.width / rect.height;
 
@@ -1509,7 +1547,6 @@ function getMapImageBounds() {
   };
 }
 
-// 기록된 좌표를 현재 화면 크기에 맞춰 마커에 적용
 function positionPlantMarker(marker, location) {
 
   const rect = mapArea.getBoundingClientRect();
@@ -1524,7 +1561,6 @@ function positionPlantMarker(marker, location) {
   marker.style.top = (y / rect.height * 100) + "%";
 }
 
-// 지도에 식물 위치 아이콘 생성
 function createPlantMarker(location) {
 
   const marker = document.createElement("button");
@@ -1532,6 +1568,7 @@ function createPlantMarker(location) {
   marker.type = "button";
   marker.className = "plant-marker";
   marker.textContent = "🌱";
+
   marker.setAttribute(
     "aria-label",
     location.plantName + " 발견 위치"
@@ -1560,7 +1597,8 @@ function createPlantMarker(location) {
   positionPlantMarker(marker, location);
 }
 
-// 지도에서 사용자가 발견 위치를 클릭하면 해당 식물 위치 저장
+/* 지도 클릭 및 위치 기록 */
+
 mapArea.addEventListener("click", event => {
 
   if (!pendingPlant) return;
@@ -1581,7 +1619,6 @@ mapArea.addEventListener("click", event => {
   const clickX = event.clientX - rect.left;
   const clickY = event.clientY - rect.top;
 
-  // 지도 이미지가 실제로 표시되는 영역 안에서만 기록
   if (
     clickX < bounds.left ||
     clickX > bounds.left + bounds.width ||
@@ -1604,13 +1641,14 @@ mapArea.addEventListener("click", event => {
   pendingPlant = null;
   mapInstruction.style.display = "none";
 
- // 마지막 식물까지 수집했다면 완료 팝업 표시
-if (endingPending) {
-  openPopup("complete-popup");
-}
+  // 마지막 식물의 위치까지 기록한 뒤 게임 완료 팝업 표시
+  if (endingPending) {
+    openPopup("complete-popup");
+  }
 });
 
-// 창 크기가 바뀌면 마커 위치도 지도 이미지에 맞춰 다시 배치
+/* 창 크기 변경 시 마커 위치 조정 */
+
 window.addEventListener("resize", () => {
 
   const markers = markerLayer.querySelectorAll(".plant-marker");
@@ -1655,16 +1693,13 @@ document.getElementById("plant-upload")
 
     try {
 
-      // 1. AI 모델 불러오기
       await loadPlantModel();
 
-      // 2. 사진 로딩 완료 대기
       await preview.decode();
 
       result.textContent =
         "AI가 식물을 분석하고 있습니다...";
 
-      // 3. 사진 분석
       const predictions =
         await plantModel.predict(preview);
 
@@ -1674,7 +1709,6 @@ document.getElementById("plant-upload")
         );
       }
 
-      // 4. 확률순 정렬
       predictions.sort((a, b) =>
         b.probability - a.probability
       );
@@ -1684,13 +1718,11 @@ document.getElementById("plant-upload")
       console.log("AI 분석 결과:", predictions);
       console.log("가장 높은 예측:", best);
 
-      // 5. 식물 이름 비교
       const foundPlant = plants.find(
         plant =>
           plant.name.trim() === best.className.trim()
       );
 
-      // 6. 인식 여부 확인
       if (!foundPlant || best.probability < 0.65) {
 
         result.textContent =
@@ -1699,7 +1731,6 @@ document.getElementById("plant-upload")
         return;
       }
 
-      // 7. 식물 획득
       result.textContent =
         foundPlant.name + " 발견! (" +
         (best.probability * 100).toFixed(1) +
@@ -1707,18 +1738,15 @@ document.getElementById("plant-upload")
 
       collectPlant(foundPlant.id);
 
-      // 지도에 기록할 식물 지정
       pendingPlant = foundPlant;
 
-      // 식물 분류에 성공하면 카메라 팝업 자동 닫기
       closeAllPopups();
 
-      // 다음 촬영을 위해 사진 입력과 미리보기 초기화
       preview.src = "";
       preview.style.display = "none";
+
       document.getElementById("plant-upload").value = "";
 
-      // 지도에서 발견 위치를 선택하도록 안내
       mapInstruction.textContent =
         "🌱 " + foundPlant.name +
         " 발견! 지도에서 발견한 위치를 클릭하세요!";
@@ -1739,8 +1767,8 @@ document.getElementById("plant-upload")
     }
 
   });
-  
-  /* ==============================
+
+/* ==============================
    게임 완료 처리
 ============================== */
 
@@ -1778,6 +1806,7 @@ function resetGame() {
   endingPending = false;
 
   markerLayer.innerHTML = "";
+
   mapInstruction.style.display = "none";
 
   updateCollectionCount();
@@ -1801,16 +1830,24 @@ function resetGame() {
   startScene.style.display = "flex";
 }
 
+/* 다시하기 버튼 */
+
 document.getElementById("restart-button")
   .addEventListener("click", resetGame);
+
+/* 종료 팝업 - 아니요 */
 
 document.getElementById("exit-no")
   .addEventListener("click", () => {
     closeAllPopups();
   });
 
+/* 종료 팝업 - 예 */
+
 document.getElementById("exit-yes")
-  .addEventListener("click", resetGame);
+  .addEventListener("click", () => {
+    resetGame();
+  });
 
 /* ==============================
    초기 설정
