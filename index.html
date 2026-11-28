@@ -1438,6 +1438,7 @@ document.getElementById("exit-button")
 
 document.getElementById("hint-button")
   .addEventListener("click", () => {
+    alert("힌트 버튼 클릭 확인!");
     openPopup("hint-popup");
   });
 
@@ -1458,7 +1459,7 @@ const mapInstruction = document.getElementById("map-instruction");
 
 // 지도 배경 이미지의 원본 크기를 확인하기 위한 이미지 객체
 const mapBackgroundImage = new Image();
-mapBackgroundImage.src = "2026 과학수행 지도.png";
+mapBackgroundImage.src = "map/2026 과학수행 지도.png";
 
 // background-size: contain으로 표시되는 실제 지도 영역 계산
 function getMapImageBounds() {
