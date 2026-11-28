@@ -478,7 +478,16 @@ h1 {
   padding: 10px 25px;
   border-radius: 8px;
 }
-
+ /* 힌트 */
+  
+  #hint-map {
+  display: block;
+  width: 90%;
+  max-width: 700px;
+  max-height: 75vh;
+  object-fit: contain;
+  margin: 20px auto;
+}
 /* 작은 화면 */
 
 @media (max-width: 600px) {
@@ -606,7 +615,7 @@ h1 {
   <p>2422 한유은</p>
   <p>2423 황혜나</p>
   <p>AI 모델: Teachable Machine</p>
-  <p>특별출연: 오동이(우리 학교 동상)</p>
+  <p>특별출연: 오동이(학교 동상)</p>
   <p>플레이해 주셔서 감사합니다!</p>
 
   <button id="restart-button">
@@ -636,6 +645,10 @@ h1 {
 
     <button class="menu-button" id="exit-button">
       <img src="ui/취소.png" alt="종료">
+    </button>
+
+     <button class="menu-button" id="exit-button">
+      <img src="ui/힌트.png" alt="힌트">
     </button>
 
   </aside>
@@ -673,6 +686,7 @@ h1 {
       <p>사전: 지금까지 수집한 식물 카드를 확인합니다.</p>
       <p>카메라: 식물 사진을 촬영하거나 업로드할 수 있습니다.</p>
       <p>종료: 시작 화면으로 돌아갑니다. 모든 기록은 초기화됩니다.</p>
+      <p>힌트: 지도에 식물이 있는 대략적인 위치를 표시합니다.<p>
       <p>식물이 인식되면 해당 식물 카드를 획득할 수 있습니다.</p>
       <p>중복된 사진은 개수로 인정되지 않습니다.</p>
       <p>해당 게임은 식물 분류에 AI를 사용하므로 결과가 틀릴 수 있습니다.</p>
@@ -702,6 +716,22 @@ h1 {
 
       <p id="recognition-result">사진을 선택해 주세요.</p>
 
+    </div>
+
+     <!-- 힌트 팝업 -->
+
+    <div class="popup" id="hint-popup">
+
+      <button class="popup-close" data-close="hint-popup">
+        <img src="ui/뒤로가기.png" alt="닫기">
+      </button>
+
+      <img
+    id="hint-map"
+    src="hints/힌트지도.png"
+    alt="식물 위치 힌트 지도"
+   >
+    
     </div>
 
     <!-- 종료 확인 팝업 -->
