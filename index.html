@@ -1604,11 +1604,10 @@ mapArea.addEventListener("click", event => {
   pendingPlant = null;
   mapInstruction.style.display = "none";
 
-  // 마지막 식물까지 수집했다면 위치 기록 후 아웃트로 진행
-  if (endingPending) {
-    endingPending = false;
-    startOutro();
-  }
+ // 마지막 식물까지 수집했다면 완료 팝업 표시
+if (endingPending) {
+  openPopup("complete-popup");
+}
 });
 
 // 창 크기가 바뀌면 마커 위치도 지도 이미지에 맞춰 다시 배치
@@ -1738,6 +1737,21 @@ document.getElementById("plant-upload")
       URL.revokeObjectURL(imageURL);
 
     }
+
+  });
+  
+  /* ==============================
+   게임 완료 처리
+============================== */
+
+document.getElementById("complete-continue")
+  .addEventListener("click", () => {
+
+    endingPending = false;
+
+    closeAllPopups();
+
+    startOutro();
 
   });
 
