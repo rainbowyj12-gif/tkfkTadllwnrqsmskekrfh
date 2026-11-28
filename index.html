@@ -647,9 +647,9 @@ h1 {
       <img src="ui/취소.png" alt="종료">
     </button>
 
-     <button class="menu-button" id="exit-button">
-      <img src="ui/힌트.png" alt="힌트">
-    </button>
+    <button class="menu-button" id="hint-button">
+  <img src="ui/힌트.png" alt="힌트">
+</button>
 
   </aside>
 
@@ -1442,6 +1442,11 @@ document.querySelectorAll(".popup-close")
     button.addEventListener("click", () => {
       closeAllPopups();
     });
+document.getElementById("exit-button")
+  .addEventListener("click", () => {
+    openPopup("exit-popup");
+  });
+    
 });
 
 /* ==============================
