@@ -1436,19 +1436,18 @@ document.getElementById("exit-button")
     openPopup("exit-popup");
   });
 
+document.getElementById("hint-button")
+  .addEventListener("click", () => {
+    openPopup("hint-popup");
+  });
+
 document.querySelectorAll(".popup-close")
   .forEach(button => {
-
     button.addEventListener("click", () => {
       closeAllPopups();
     });
-document.getElementById("exit-button")
-  .addEventListener("click", () => {
-    openPopup("exit-popup");
   });
-    
-});
-
+  
 /* ==============================
    식물 발견 위치 기록
 ============================== */
