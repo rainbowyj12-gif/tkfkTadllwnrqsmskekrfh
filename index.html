@@ -195,8 +195,18 @@ h1 {
   margin: 5px;
 }
 
+#restart-button {
+  display: block;
+  position: relative;
+  z-index: 100;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
 #restart-button img {
+  display: block;
   width: 120px;
+  pointer-events: none;
 }
 
 /* 탐험 화면 */
@@ -1832,8 +1842,21 @@ function resetGame() {
 
 /* 다시하기 버튼 */
 
-document.getElementById("restart-button")
-  .addEventListener("click", resetGame);
+const restartButton = document.getElementById("restart-button");
+
+restartButton.addEventListener("click", function(event) {
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  // 모든 진행 중인 타이핑 중지
+  clearInterval(typingTimer);
+  clearInterval(outroTypingTimer);
+
+  // 페이지를 처음 상태로 새로고침
+  window.location.reload();
+
+});
 
 /* 종료 팝업 - 아니요 */
 
