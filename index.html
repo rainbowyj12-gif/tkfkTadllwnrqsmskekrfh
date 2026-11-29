@@ -264,6 +264,13 @@ h1 {
   color: #10564D;
 }
 
+/* 위치 표시 전 카메라 비활성화 */
+
+#camera-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 /* 지도 */
 
 #map-area {
@@ -832,7 +839,6 @@ h1 {
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
-
 <script>
 
 /* ==============================
@@ -1291,7 +1297,6 @@ const plantLocations = [];
 let pendingPlant = null;
 let endingPending = false;
 let dictionaryPage = 0;
-
 function updateCollectionCount() {
 
   document.getElementById("collection-count").textContent =
@@ -1490,6 +1495,10 @@ document.getElementById("help-button")
 
 document.getElementById("camera-button")
   .addEventListener("click", () => {
+
+    // 발견한 식물의 위치를 지도에 표시하기 전에는 카메라를 다시 열 수 없음
+    if (pendingPlant !== null) return;
+
     openPopup("camera-popup");
   });
 
@@ -1651,6 +1660,9 @@ mapArea.addEventListener("click", event => {
   pendingPlant = null;
   mapInstruction.style.display = "none";
 
+  // 위치 표시를 마쳤으므로 카메라 버튼 다시 활성화
+  document.getElementById("camera-button").disabled = false;
+
   // 마지막 식물의 위치까지 기록한 뒤 게임 완료 팝업 표시
   if (endingPending) {
     openPopup("complete-popup");
@@ -1750,6 +1762,9 @@ document.getElementById("plant-upload")
 
       pendingPlant = foundPlant;
 
+      // 지도에 발견 위치를 표시할 때까지 카메라 버튼 비활성화
+      document.getElementById("camera-button").disabled = true;
+
       closeAllPopups();
 
       preview.src = "";
@@ -1814,6 +1829,9 @@ function resetGame() {
   plantLocations.length = 0;
   pendingPlant = null;
   endingPending = false;
+
+  // 게임을 초기화하면 카메라 버튼도 처음 상태로 복구
+  document.getElementById("camera-button").disabled = false;
 
   markerLayer.innerHTML = "";
 
