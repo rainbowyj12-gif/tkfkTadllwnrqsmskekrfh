@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -64,6 +65,10 @@ h1 {
   color: #10564D;
   text-align: center;
   font-size: 75px;
+}
+
+#continue-button {
+  margin-top: 15px;
 }
 
 /* 인트로 */
@@ -264,7 +269,7 @@ h1 {
   color: #10564D;
 }
 
-/* 위치 표시 전 카메라 비활성화 */
+/* 카메라 비활성화 */
 
 #camera-button:disabled {
   opacity: 0.4;
@@ -596,8 +601,8 @@ h1 {
   </button>
 
   <button id="continue-button" style="display: none;">
-  <img src="ui/이어하기.png" alt="이어하기">
-</button>
+    <img src="ui/이어하기.png" alt="이어하기">
+  </button>
 </section>
 
 <!-- 인트로 -->
@@ -843,6 +848,7 @@ h1 {
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+
 <script>
 
 /* ==============================
@@ -1301,10 +1307,72 @@ const plantLocations = [];
 let pendingPlant = null;
 let endingPending = false;
 let dictionaryPage = 0;
+
 function updateCollectionCount() {
 
   document.getElementById("collection-count").textContent =
     collectedPlants.size + "/" + plants.length;
+}
+
+/* ==============================
+   자동 저장 및 불러오기
+============================== */
+
+const SAVE_KEY = "plantGameSave";
+
+function saveGame() {
+
+  const saveData = {
+    collectedPlants: [...collectedPlants],
+    plantLocations: plantLocations,
+    pendingPlantId: pendingPlant ? pendingPlant.id : null,
+    endingPending: endingPending
+  };
+
+  try {
+
+    localStorage.setItem(
+      SAVE_KEY,
+      JSON.stringify(saveData)
+    );
+
+    updateContinueButton();
+
+  } catch (error) {
+
+    console.error("게임 저장 실패:", error);
+
+  }
+}
+
+function hasSavedGame() {
+
+  try {
+    return localStorage.getItem(SAVE_KEY) !== null;
+  } catch (error) {
+    console.error("저장 데이터 확인 실패:", error);
+    return false;
+  }
+}
+
+function clearSavedGame() {
+
+  try {
+    localStorage.removeItem(SAVE_KEY);
+  } catch (error) {
+    console.error("저장 데이터 삭제 실패:", error);
+  }
+
+  updateContinueButton();
+}
+
+function updateContinueButton() {
+
+  const button = document.getElementById("continue-button");
+
+  button.style.display = hasSavedGame()
+    ? "block"
+    : "none";
 }
 
 /* ==============================
@@ -1500,7 +1568,6 @@ document.getElementById("help-button")
 document.getElementById("camera-button")
   .addEventListener("click", () => {
 
-    // 발견한 식물의 위치를 지도에 표시하기 전에는 카메라를 다시 열 수 없음
     if (pendingPlant !== null) return;
 
     openPopup("camera-popup");
@@ -1584,6 +1651,24 @@ function positionPlantMarker(marker, location) {
   marker.style.top = (y / rect.height * 100) + "%";
 }
 
+function repositionAllMarkers() {
+
+  const markers = markerLayer.querySelectorAll(".plant-marker");
+
+  markers.forEach((marker, index) => {
+
+    if (plantLocations[index]) {
+      positionPlantMarker(marker, plantLocations[index]);
+    }
+
+  });
+}
+
+// 지도 이미지가 늦게 로딩되는 경우에도 마커 위치를 다시 계산
+mapBackgroundImage.onload = () => {
+  repositionAllMarkers();
+};
+
 function createPlantMarker(location) {
 
   const marker = document.createElement("button");
@@ -1608,19 +1693,154 @@ function createPlantMarker(location) {
     event.stopPropagation();
 
     document.querySelectorAll(".plant-marker").forEach(item => {
+
       if (item !== marker) {
         item.classList.remove("active");
       }
+
     });
 
     marker.classList.toggle("active");
   });
 
   markerLayer.appendChild(marker);
+
   positionPlantMarker(marker, location);
 }
 
-/* 지도 클릭 및 위치 기록 */
+/* ==============================
+   이어하기
+============================== */
+
+function restoreGame() {
+
+  const savedData = localStorage.getItem(SAVE_KEY);
+
+  if (!savedData) {
+    updateContinueButton();
+    return;
+  }
+
+  try {
+
+    const data = JSON.parse(savedData);
+
+    if (!data || typeof data !== "object") {
+      throw new Error("저장 데이터 형식이 올바르지 않습니다.");
+    }
+
+    collectedPlants.clear();
+    plantLocations.length = 0;
+
+    // 수집한 식물 복원
+    (data.collectedPlants || []).forEach(id => {
+
+      if (plants.some(plant => plant.id === id)) {
+        collectedPlants.add(id);
+      }
+
+    });
+
+    // 지도에 표시한 식물 위치 복원
+    (data.plantLocations || []).forEach(location => {
+
+      const validPlant = plants.find(
+        plant => plant.id === location.plantId
+      );
+
+      if (
+        validPlant &&
+        Number.isFinite(location.x) &&
+        Number.isFinite(location.y) &&
+        location.x >= 0 &&
+        location.x <= 1 &&
+        location.y >= 0 &&
+        location.y <= 1
+      ) {
+
+        plantLocations.push({
+          plantId: validPlant.id,
+          plantName: validPlant.name,
+          x: location.x,
+          y: location.y
+        });
+
+      }
+
+    });
+
+    // 지도에 위치를 표시하기 전인 식물 복원
+    pendingPlant = data.pendingPlantId
+      ? plants.find(plant => plant.id === data.pendingPlantId) || null
+      : null;
+
+    endingPending = Boolean(data.endingPending);
+
+    updateCollectionCount();
+
+    // 기존 마커를 지우고 저장된 위치로 다시 생성
+    markerLayer.innerHTML = "";
+
+    plantLocations.forEach(location => {
+      createPlantMarker(location);
+    });
+
+    // 탐험 화면으로 이동
+    startScene.style.display = "none";
+    introScene.style.display = "none";
+    outroScene.style.display = "none";
+    creditsScene.style.display = "none";
+    exploreScene.style.display = "flex";
+
+    closeAllPopups();
+
+    // 발견 위치를 아직 표시하지 않은 경우 카메라 잠금
+    document.getElementById("camera-button").disabled =
+      pendingPlant !== null;
+
+    if (pendingPlant) {
+
+      mapInstruction.textContent =
+        "🌱 " + pendingPlant.name +
+        " 발견! 지도에서 발견한 위치를 클릭하세요!";
+
+      mapInstruction.style.display = "block";
+
+    } else {
+
+      mapInstruction.style.display = "none";
+
+      // 마지막 식물까지 발견한 상태였다면 완료 팝업 복원
+      if (endingPending) {
+        openPopup("complete-popup");
+      }
+
+    }
+
+    updateContinueButton();
+
+    // 화면이 표시된 뒤 마커 위치 다시 계산
+    requestAnimationFrame(repositionAllMarkers);
+
+  } catch (error) {
+
+    console.error("저장 데이터 불러오기 실패:", error);
+
+    clearSavedGame();
+
+    alert(
+      "저장된 게임 데이터를 불러오지 못했습니다. 새로 시작해주세요."
+    );
+
+  }
+}
+
+document.getElementById("continue-button")
+  .addEventListener("click", restoreGame);
+
+/* ==============================
+   지도 클릭 및 위치 기록
+============================== */
 
 mapArea.addEventListener("click", event => {
 
@@ -1634,14 +1854,17 @@ mapArea.addEventListener("click", event => {
   const bounds = getMapImageBounds();
 
   if (!bounds) {
+
     mapInstruction.textContent =
       "지도 이미지를 불러오지 못했습니다. 지도 파일을 확인해주세요.";
+
     return;
   }
 
   const clickX = event.clientX - rect.left;
   const clickY = event.clientY - rect.top;
 
+  // 실제 지도 이미지 바깥을 클릭한 경우 무시
   if (
     clickX < bounds.left ||
     clickX > bounds.left + bounds.width ||
@@ -1659,31 +1882,30 @@ mapArea.addEventListener("click", event => {
   };
 
   plantLocations.push(location);
+
   createPlantMarker(location);
 
   pendingPlant = null;
+
   mapInstruction.style.display = "none";
+
+  // 지도 위치까지 기록한 뒤 자동 저장
+  saveGame();
 
   // 위치 표시를 마쳤으므로 카메라 버튼 다시 활성화
   document.getElementById("camera-button").disabled = false;
 
-  // 마지막 식물의 위치까지 기록한 뒤 게임 완료 팝업 표시
+  // 마지막 식물의 위치까지 기록한 뒤 완료 팝업 표시
   if (endingPending) {
     openPopup("complete-popup");
   }
+
 });
 
 /* 창 크기 변경 시 마커 위치 조정 */
 
 window.addEventListener("resize", () => {
-
-  const markers = markerLayer.querySelectorAll(".plant-marker");
-
-  markers.forEach((marker, index) => {
-    if (plantLocations[index]) {
-      positionPlantMarker(marker, plantLocations[index]);
-    }
-  });
+  repositionAllMarkers();
 });
 
 /* ==============================
@@ -1704,8 +1926,10 @@ document.getElementById("plant-upload")
       document.getElementById("photo-preview");
 
     if (!file.type.startsWith("image/")) {
+
       result.textContent =
         "이미지 파일을 선택해주세요.";
+
       return;
     }
 
@@ -1762,9 +1986,13 @@ document.getElementById("plant-upload")
         (best.probability * 100).toFixed(1) +
         "%)";
 
+      // 식물 획득 처리
       collectPlant(foundPlant.id);
 
       pendingPlant = foundPlant;
+
+      // 식물 인식 직후 자동 저장
+      saveGame();
 
       // 지도에 발견 위치를 표시할 때까지 카메라 버튼 비활성화
       document.getElementById("camera-button").disabled = true;
@@ -1806,6 +2034,9 @@ document.getElementById("complete-continue")
 
     endingPending = false;
 
+    // 게임 완료 후 저장 데이터 삭제
+    clearSavedGame();
+
     closeAllPopups();
 
     startOutro();
@@ -1831,18 +2062,24 @@ function resetGame() {
 
   collectedPlants.clear();
   plantLocations.length = 0;
+
   pendingPlant = null;
   endingPending = false;
 
-  // 게임을 초기화하면 카메라 버튼도 처음 상태로 복구
+  // 저장 데이터 삭제
+  clearSavedGame();
+
+  // 카메라 버튼 초기화
   document.getElementById("camera-button").disabled = false;
 
+  // 지도 마커 초기화
   markerLayer.innerHTML = "";
 
   mapInstruction.style.display = "none";
 
   updateCollectionCount();
 
+  // 사진 입력 초기화
   document.getElementById("plant-upload").value = "";
 
   document.getElementById("photo-preview").src = "";
@@ -1860,6 +2097,8 @@ function resetGame() {
   exploreScene.style.display = "none";
 
   startScene.style.display = "flex";
+
+  updateContinueButton();
 }
 
 /* 다시하기 버튼 */
@@ -1899,6 +2138,9 @@ document.getElementById("exit-yes")
 ============================== */
 
 updateCollectionCount();
+
+// 저장된 게임이 있다면 이어하기 버튼 표시
+updateContinueButton();
 
 </script>
 
