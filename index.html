@@ -60,16 +60,12 @@ button img {
   justify-content: center;
 }
 
-h1 {
-  font-family: "Hippie", sans-serif;
-  color: #10564D;
-  text-align: center;
-  font-size: 75px;
-}
-
-  #start-button img {
-  width: 100px;
+#game-logo {
+  display: block;
+  width: 400px;
+  max-width: 80%;
   height: auto;
+  margin-bottom: 25px;
 }
 
 /* 시작 버튼 크기 */
@@ -615,8 +611,12 @@ h1 {
 
 <!-- 시작 화면 -->
 
-<section id="start">
-  <h1>식물모아홍익랜듀얼레이드</h1>
+  <section id="start">
+  <img
+    id="game-logo"
+    src="ui/로고.png"
+    alt="식물모아홍익랜듀얼레이드 로고"
+  >
 
   <button id="start-button">
     <img src="ui/시작하기.png" alt="시작하기">
