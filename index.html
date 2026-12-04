@@ -1996,7 +1996,7 @@ document.getElementById("plant-upload")
           plant.name.trim() === best.className.trim()
       );
 
-      if (!foundPlant || best.probability < 0.7) {
+      if (!foundPlant || best.probability < 0.75) {
 
         result.textContent =
           "식물을 정확하게 인식하지 못했어요. 다시 촬영해주세요.";
